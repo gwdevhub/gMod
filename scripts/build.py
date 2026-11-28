@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds gMod.dll and TpfConvert with llvm-mingw into build/<host>/<preset>/, configuring the preset first when it
-has not been configured yet. Output lands in bin/ (the presets point CMAKE_RUNTIME_OUTPUT_DIRECTORY there).
+has not been configured yet. Output lands in bin/<Config>/ (CMakeLists.txt sets CMAKE_RUNTIME_OUTPUT_DIRECTORY to bin/$<CONFIG>).
 
     python3 scripts/build.py [--preset relwithdebinfo|debug|release] [--target gMod|TpfConvert]
                              [--clean | --rebuild]
@@ -55,7 +55,7 @@ def main():
         for target in targets:
             command += ["--target", target]
         run(log, command, "cmake build")
-        log.line("built into bin/")
+        log.line("built into bin/<Config>/")
     finally:
         lock.release()
         log.close()

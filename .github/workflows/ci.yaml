@@ -30,9 +30,9 @@ jobs:
         with:
           name: gMod-linux-release
           path: |
-            bin/gMod.dll
-            bin/gMod.pdb
-            bin/TpfConvert.exe
-            bin/TpfConvert.pdb
+            bin/Release/gMod.dll
+            bin/Release/gMod.pdb
+            bin/Release/TpfConvert.exe
+            bin/Release/TpfConvert.pdb
           if-no-files-found: error
 

@@ -26,7 +26,7 @@ python3 scripts/build.py       # relwithdebinfo preset; --preset debug|release
 - Standard: C++23, with `import std`. The experimental flag's UUID in `CMakeLists.txt` belongs to one CMake version, so
   CMake is pinned in `scripts/cmake.version` (4.4.4) and the bootstrap installs that exact version. Change the pin and
   the UUID together.
-- Output: `bin/` (gMod.dll, TpfConvert.exe, each with a .pdb).
+- Output: `bin/<Config>/` (gMod.dll, TpfConvert.exe, each with a .pdb), e.g. `bin/Debug/gMod.dll`.
 - Version: set in `CMakeLists.txt` (`VERSION_MAJOR/MINOR/PATCH/TWEAK`).
 - The Windows CI and release workflows (`.github/workflows/`) still use the old MSVC build; see the note in Notes.
 
