@@ -51,12 +51,13 @@ namespace utils {
     {
         if (utf8str.empty()) return std::wstring{};
 
-        // Calculate the number of wide characters needed for the conversion
-        const int count = MultiByteToWideChar(CP_UTF8, 0, utf8str.c_str(), -1, nullptr, 0);
+        // Length is passed explicitly: with -1 the terminating NUL is converted too, and the path then no longer ends in ".tpf".
+        const int length = static_cast<int>(utf8str.size());
+        const int count = MultiByteToWideChar(CP_UTF8, 0, utf8str.c_str(), length, nullptr, 0);
         if (count == 0) return std::nullopt;
 
         std::wstring wstr(count, 0);
-        MultiByteToWideChar(CP_UTF8, 0, utf8str.c_str(), -1, wstr.data(), count);
+        MultiByteToWideChar(CP_UTF8, 0, utf8str.c_str(), length, wstr.data(), count);
 
         return wstr;
     }
