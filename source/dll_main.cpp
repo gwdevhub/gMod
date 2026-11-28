@@ -179,6 +179,23 @@ HRESULT APIENTRY Direct3DCreate9Ex(UINT SDKVersion, IDirect3D9Ex** ppD3D)
     return ret;
 }
 
+#ifdef _DEBUG
+// Runs until the log is closed on detach, so a crash keeps at most the last second of output.
+DWORD WINAPI FlushLogEvery5Seconds(LPVOID)
+{
+    for (;;) {
+        Sleep(1000);
+        std::lock_guard lock(gmod_log_mutex);
+        if (!gmod_log_file)
+            return 0;
+        if (gmod_log_dirty) {
+            fflush(gmod_log_file);
+            gmod_log_dirty = false;
+        }
+    }
+}
+#endif
+
 BOOL WINAPI DllMain(HINSTANCE hModule, DWORD ul_reason_for_call, LPVOID lpReserved)
 {
     switch (ul_reason_for_call) {
@@ -191,6 +208,11 @@ BOOL WINAPI DllMain(HINSTANCE hModule, DWORD ul_reason_for_call, LPVOID lpReserv
             SetConsoleTitleA("gMod Console");
             freopen_s(&stdout_proxy, "CONOUT$", "w", stdout);
             freopen_s(&stderr_proxy, "CONOUT$", "w", stderr);
+            {
+                std::lock_guard lock(gmod_log_mutex);
+                gmod_log_file = _wfopen((gmod_dll_path.parent_path() / L"gMod.log").c_str(), L"w");
+            }
+            CreateThread(nullptr, 0, FlushLogEvery5Seconds, nullptr, 0, nullptr);
 #endif
             InitInstance(hModule);
             break;
@@ -331,14 +353,16 @@ void ExitInstance(bool is_unloading)
         FreeLibrary(gMod_Loaded_d3d9_Module_Handle);
 
 #ifdef _DEBUG
+    {
+        std::lock_guard lock(gmod_log_mutex);
+        if (gmod_log_file)
+            fclose(gmod_log_file);
+        gmod_log_file = nullptr;
+    }
     if (stdout_proxy)
         fclose(stdout_proxy);
     if (stderr_proxy)
         fclose(stderr_proxy);
-    __try {
-        FreeConsole();
-    }
-    __except (EXCEPTION_CONTINUE_EXECUTION) {
-    }
+    FreeConsole();
 #endif
 }

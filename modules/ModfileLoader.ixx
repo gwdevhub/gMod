@@ -189,6 +189,8 @@ void ParseTexmodArchive(std::vector<std::string>& lines, libzippp::ZipArchive& a
             continue;
 
         const auto data_ptr = static_cast<BYTE*>(entry.readAsBinary());
+        if (!data_ptr)
+            continue;
         const auto size = static_cast<size_t>(entry.getSize());
         std::vector vec(data_ptr, data_ptr + size);
         const auto tex_name = std::filesystem::path(entry.getName());

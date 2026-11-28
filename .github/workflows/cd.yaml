@@ -36,11 +36,11 @@ jobs:
         run: echo "version=$(python3 scripts/version.py)" >> "$GITHUB_OUTPUT"
 
       # Same as GWToolbox: keep the PDB and the split DWARF file, gzipped, next to the binaries. gzip -k keeps the
-      # originals in bin/ for later steps.
+      # originals in bin/Release/ for later steps.
       - name: Compress the debug info
         run: |
-          gzip -kf bin/gMod.pdb
-          gzip -kf bin/gMod.debug
+          gzip -kf bin/Release/gMod.pdb
+          gzip -kf bin/Release/gMod.debug
 
       # TpfConvert.exe and gMod.dll link to d3dx9_43.dll only at run time. It is a Microsoft redistributable that
       # the MinGW build does not produce, so carry the copy from the latest release forward unchanged.
@@ -50,7 +50,7 @@ jobs:
         run: |
           mkdir -p release
           gh release download --repo "$GITHUB_REPOSITORY" --pattern d3dx9_43.dll --dir release --clobber
-          cp bin/gMod.dll bin/TpfConvert.exe bin/gMod.pdb.gz bin/gMod.debug.gz release/
+          cp bin/Release/gMod.dll bin/Release/TpfConvert.exe bin/Release/gMod.pdb.gz bin/Release/gMod.debug.gz release/
 
       - name: Upload unsigned binaries
         uses: actions/upload-artifact@v4

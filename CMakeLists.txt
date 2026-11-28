@@ -13,13 +13,13 @@ endif()
 
 set(VERSION_MAJOR 1)
 set(VERSION_MINOR 10)
-set(VERSION_PATCH 3)
+set(VERSION_PATCH 4)
 set(VERSION_TWEAK 0)
 
 set(VERSION_RC "${CMAKE_CURRENT_BINARY_DIR}/version.rc")
 configure_file("${CMAKE_CURRENT_SOURCE_DIR}/version.rc.in" "${VERSION_RC}" @ONLY)
 
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${PROJECT_SOURCE_DIR}/bin")
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${PROJECT_SOURCE_DIR}/bin/$<CONFIG>")
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
@@ -95,6 +95,7 @@ target_compile_definitions(gMod PRIVATE
     "VC_EXTRALEAN"
     DIRECT_INJECTION
     LOG_MESSAGE
+    $<$<CONFIG:Debug>:_DEBUG>
     )
 
 add_subdirectory(TpfConvert)

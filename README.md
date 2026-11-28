@@ -32,7 +32,7 @@ Requirements: git, Python 3.9+ and Ninja. The bootstrap installs the pinned CMak
 
 Compile:
 - `python3 scripts/build.py` (on Windows `python scripts\build.py`), or `--preset debug` / `--preset release`
-- The DLL and TpfConvert.exe land in `bin/`
+- The DLL and TpfConvert.exe land in `bin/<Config>/` (for example `bin/Debug/`)
 
 **TpfConvert**
 Small utility to convert old .tpf files with invalid images into .zip files with working images.
